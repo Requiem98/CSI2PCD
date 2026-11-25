@@ -21,10 +21,10 @@ chmod +x firmware/flash.sh
 Flash each labeled ESP32-C5 board (omit the port argument to let `idf.py` auto-detect):
 
 ```bash
-./firmware/flash.sh flash rx_sink /dev/ttyACM0
-./firmware/flash.sh flash sat1    /dev/ttyUSB0
-./firmware/flash.sh flash sat2    /dev/ttyUSB0
-./firmware/flash.sh flash sat3    /dev/ttyUSB0
+./firmware/flash.sh flash rx_sink /dev/ttyACM0 #(or /dev/ttyUSB0 depending on the pc)
+./firmware/flash.sh flash sat1    /dev/ttyACM0
+./firmware/flash.sh flash sat2    /dev/ttyACM0
+./firmware/flash.sh flash sat3    /dev/ttyACM0
 ```
 
 ## Running a 60s Acquisition on the Acquisition PC
