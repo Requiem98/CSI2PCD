@@ -22,10 +22,10 @@ All canonical terms used below are defined in [GLOSSARY.md](../../GLOSSARY.md).
 ### 1.2 Hardware Standardization Rules
 1. **Staggered Height Profile (Mandatory)**:
    Mark and label the four tripods permanently as `T0`, `T1`, `T2`, `T3` with four distinct antenna-center heights above the floor:
-   - `T0` (`Corner 0`): **$H_0 = 0.80\text{ m}$**
-   - `T1` (`Corner 1`): **$H_1 = 1.10\text{ m}$**
-   - `T2` (`Corner 2`): **$H_2 = 1.40\text{ m}$**
-   - `T3` (`Corner 3`): **$H_3 = 1.70\text{ m}$**
+   - `T0` (`Corner 0`): **$H_0 = 0.40\text{ m}$**
+   - `T1` (`Corner 1`): **$H_1 = 0.80\text{ m}$**
+   - `T2` (`Corner 2`): **$H_2 = 1.20\text{ m}$**
+   - `T3` (`Corner 3`): **$H_3 = 1.60\text{ m}$**
    *(Exact heights may be adjusted slightly if room obstacles require it, provided $H_0 < H_1 < H_2 < H_3$ with $\ge 0.25\text{ m}$ separation so each corner remains uniquely identifiable by height in the SLAM Map and breaks coplanar `Z`-axis ambiguity.)*
 2. **Vertical Antenna Polarization**:
    Mount every ESP32-C5 external 5 GHz antenna strictly **vertical** (perpendicular to the floor plane) for uniform azimuth radiation.
@@ -42,7 +42,7 @@ Each room can be captured under one or more **Configurations**:
 
 ### 2.1 Primary: `Corner Layout`
 - Place tripods `T0, T1, T2, T3` near the four room corners in **strict clockwise order** looking from above (`Corner 0` nearest the primary doorway/reference corner, then `Corner 1`, `Corner 2`, `Corner 3` clockwise).
-- **Corner Wall Standoff (Critical)**: Keep every tripod center **$40\text{–}50\text{ cm}$ away from both adjacent walls**. Never push an antenna flush into a corner ($< 20\text{ cm}$), which creates corner-reflector standing-wave nulls and saturates receiver AGC.
+- **Corner Wall Standoff (Critical)**: Keep every tripod center **$60\text{ cm}$ away from both adjacent walls**. Never push an antenna flush into a corner ($< 20\text{ cm}$), which creates corner-reflector standing-wave nulls and saturates receiver AGC.
 - Orient each ESP32-C5 board facing inward toward the room center (bisecting the corner angle).
 
 ### 2.2 Optional Secondary: `Diamond Layout`
@@ -198,23 +198,16 @@ data/
   raw/
     <room_id>/                                  # e.g., room_01_office_a/
       room_meta.yaml                            # dimensions_m, wall_material, floor_type, notes, date
-      configs/
-        <config_id>/                            # e.g., cfg_01_corners_default/, cfg_02_diamond/
+        config_<config_id>/                            # e.g., cfg_01_corners_default/, cfg_02_diamond/
           config_meta.yaml                      # layout_type (corners|diamond), heights_m, delta_z_ant_m, furniture_notes
           lidar/
-            slam_full_with_balls.pcd            # Hesai JT128 SLAM Map with 4 tennis-ball Registration Markers
+            slam_full_raw.pcd                   # Hesai JT128 SLAM Map with 4 tennis-ball Registration Markers
+            gt_slam_clean.pcd                   # Hesai JT128 SLAM Map without 4 tennis-ball Registration Markers
+            room_{id}.pcap 
             node_positions.json                 # ball_centers_slam, antenna_centers_slam
-          acquisitions/
+          csi/
             acq_rx_node0.csv                    # 60s lossless CSI + rx_ctrl log (RX_SINK at Corner 0)
             acq_rx_node1.csv                    # 60s lossless CSI + rx_ctrl log (RX_SINK at Corner 1)
             acq_rx_node2.csv                    # 60s lossless CSI + rx_ctrl log (RX_SINK at Corner 2)
             acq_rx_node3.csv                    # 60s lossless CSI + rx_ctrl log (RX_SINK at Corner 3)
-  processed/
-    <room_id>/
-      <config_id>/
-        gt_slam_clean.ply                       # clean SLAM point cloud (no tripods/balls)
-        samples/
-          rx_node<0..3>/
-            csi_sanitized.npz                   # sanitized 3x20s (12x5s) CSI tensor + node_coords_sensor_frame
-            gt_slam_fps_2048.npy                # FPS-downsampled target in Sensor-Centric Frame
 ```
