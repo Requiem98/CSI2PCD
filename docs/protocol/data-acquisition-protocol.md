@@ -24,7 +24,7 @@ All canonical terms used below are defined in [GLOSSARY.md](../../GLOSSARY.md).
    Mark and label the four tripods permanently as `T0`, `T1`, `T2`, `T3` with four distinct antenna-center heights above the floor:
    - `T0` (`Corner 0`): **$H_0 = 0.40\text{ m}$**
    - `T1` (`Corner 1`): **$H_1 = 0.80\text{ m}$**
-   - `T2` (`Corner 2`): **$H_2 = 1.20\text{ m}$**
+   - `T2` (`Corner 2`): **$H_2 = 1.20\text{ m}$**  (Sink)
    - `T3` (`Corner 3`): **$H_3 = 1.60\text{ m}$**
    *(Exact heights may be adjusted slightly if room obstacles require it, provided $H_0 < H_1 < H_2 < H_3$ with $\ge 0.25\text{ m}$ separation so each corner remains uniquely identifiable by height in the SLAM Map and breaks coplanar `Z`-axis ambiguity.)*
 2. **Vertical Antenna Polarization**:
